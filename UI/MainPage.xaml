@@ -1,0 +1,82 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Library.MainPage"
+    Title="Catálogo"
+    BackgroundColor="{AppThemeBinding Light=#F6F7FB, Dark=#17171C}">
+    <Grid RowDefinitions="Auto,*" RowSpacing="14" Padding="18,18,18,10">
+        <Border
+            StrokeThickness="0"
+            Background="#512BD4"
+            Padding="20"
+            StrokeShape="RoundRectangle 20">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="5" VerticalOptions="Center">
+                    <Label Text="Minha biblioteca" TextColor="White" FontSize="14" Opacity="0.8" />
+                    <Label x:Name="libraryTitleLabel" Text="Todos os livros" TextColor="White" FontSize="26" FontAttributes="Bold" />
+                    <Label x:Name="bookCountLabel" Text="0 livros" TextColor="White" FontSize="13" Opacity="0.85" />
+                </VerticalStackLayout>
+                <Button
+                    Grid.Column="1"
+                    Text="+ Novo"
+                    BackgroundColor="White"
+                    TextColor="#512BD4"
+                    FontAttributes="Bold"
+                    CornerRadius="18"
+                    Padding="14,8"
+                    VerticalOptions="Center"
+                    Clicked="OnAddBookClicked" />
+            </Grid>
+        </Border>
+
+        <CollectionView x:Name="booksList" Grid.Row="1" SelectionMode="None" Margin="0,2,0,0">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
+                    <Border HeightRequest="72" WidthRequest="72" StrokeThickness="0"
+                            Background="#EEEAFE" StrokeShape="RoundRectangle 36"
+                            HorizontalOptions="Center">
+                        <Label Text="+" FontSize="34" TextColor="#512BD4"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <Label Text="Sua biblioteca está vazia" FontAttributes="Bold" FontSize="18"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Adicione seu primeiro livro para começar."
+                           TextColor="#737783" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        StrokeThickness="1"
+                        Stroke="{AppThemeBinding Light=#E9EAF0, Dark=#34343C}"
+                        Background="{AppThemeBinding Light=#FFFFFF, Dark=#232329}"
+                        Padding="14"
+                        Margin="0,0,0,10"
+                        StrokeShape="RoundRectangle 16">
+                        <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="12">
+                            <Border WidthRequest="48" HeightRequest="64" StrokeThickness="0"
+                                    Background="#EEEAFE" StrokeShape="RoundRectangle 10"
+                                    VerticalOptions="Center">
+                                <Label Text="L" FontSize="22" FontAttributes="Bold"
+                                       TextColor="#512BD4"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="17" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Author.Name}" TextColor="#737783" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding Genre.Name}" FontSize="12" TextColor="#512BD4" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center">
+                                <Button Text="Detalhes" HeightRequest="38" Padding="10,4"
+                                        CornerRadius="12" CommandParameter="{Binding .}" Clicked="OnDetailsClicked" />
+                                <Button Text="Editar" HeightRequest="38" Padding="10,4"
+                                        CornerRadius="12" BackgroundColor="#DFD8F7"
+                                        TextColor="#2B0B98" CommandParameter="{Binding .}" Clicked="OnEditBookClicked" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

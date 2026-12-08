@@ -1,0 +1,24 @@
+Funcionalidades Library:
+
+1. Porcentagem lido x
+2. Tempo lido x
+3. Tempo restante
+4. Quantidade de páginas lidas x
+5. Adicionar livro x
+6. Organizar por gênero
+7. Organizar por autor
+8. Organizar Estante Virtual
+9. Relógio de leitura x
+10. Categorias
+11. Porcentagem da estante
+12. Sortear próxima leitura
+13. Marcar livros emprestados para outra pessoa
+14. Leituras avulsas
+15. Criar desafios
+16. Etiqueta
+17. Avaliação
+18. Comentários do livro
+19. Por foto da capa do livro
+20. Adicionar estante x
+21. Excluir livros
+22. Cálculo da velocidade média

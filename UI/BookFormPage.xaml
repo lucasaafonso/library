@@ -1,0 +1,55 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Library.BookFormPage"
+    Title="Livro"
+    BackgroundColor="{AppThemeBinding Light=#F6F7FB, Dark=#17171C}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+            <Label x:Name="headingLabel" Text="Novo livro" FontSize="26" FontAttributes="Bold" />
+
+            <Border StrokeThickness="1" Stroke="{AppThemeBinding Light=#E9EAF0, Dark=#34343C}"
+                    Padding="16" StrokeShape="RoundRectangle 18"
+                    Background="{AppThemeBinding Light=#FFFFFF, Dark=#232329}">
+                <VerticalStackLayout Spacing="10">
+                    <Entry x:Name="titleEntry" Placeholder="Título" />
+                    <Entry x:Name="authorEntry" Placeholder="Autor" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry x:Name="yearEntry" Placeholder="Ano" Keyboard="Numeric" />
+                        <Entry Grid.Column="1" x:Name="pagesEntry" Placeholder="Páginas" Keyboard="Numeric" />
+                    </Grid>
+                    <Entry x:Name="genreEntry" Placeholder="Gênero" />
+                    <Entry x:Name="publisherEntry" Placeholder="Editora" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Estantes" FontAttributes="Bold" FontSize="18" />
+            <Button Text="+ Nova estante" Clicked="OnCreateBookcaseClicked"
+                    HorizontalOptions="Start" CornerRadius="12"
+                    BackgroundColor="#DFD8F7" TextColor="#2B0B98" />
+            <CollectionView x:Name="bookcasesList" HeightRequest="160" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Nenhuma estante cadastrada." TextColor="#737783"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeThickness="1" Stroke="{AppThemeBinding Light=#E9EAF0, Dark=#34343C}"
+                                Padding="8" Margin="0,0,0,6" StrokeShape="RoundRectangle 12"
+                                Background="{AppThemeBinding Light=#FFFFFF, Dark=#232329}">
+                            <HorizontalStackLayout Spacing="8">
+                                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+                                <Label Text="{Binding Name}" VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                <Button Text="Cancelar" CornerRadius="12" Clicked="OnCancelClicked"
+                        BackgroundColor="#DFD8F7" TextColor="#2B0B98" />
+                <Button Grid.Column="1" Text="Salvar livro" CornerRadius="12" Clicked="OnSaveClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

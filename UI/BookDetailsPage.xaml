@@ -1,0 +1,57 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Library.BookDetailsPage"
+    Title="Detalhes"
+    BackgroundColor="{AppThemeBinding Light=#F6F7FB, Dark=#17171C}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="14">
+            <Border StrokeThickness="0" Padding="20" StrokeShape="RoundRectangle 20"
+                    Background="{AppThemeBinding Light=#FFFFFF, Dark=#232329}">
+                <VerticalStackLayout Spacing="7">
+                    <Border WidthRequest="58" HeightRequest="58" HorizontalOptions="Start" StrokeThickness="0"
+                            Background="#EEEAFE" StrokeShape="RoundRectangle 14">
+                        <Label Text="L" FontSize="24" FontAttributes="Bold" TextColor="#512BD4"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <Label x:Name="titleLabel" FontSize="26" FontAttributes="Bold" />
+                    <Label x:Name="authorLabel" TextColor="#512BD4" FontAttributes="Bold" />
+                    <Label x:Name="metadataLabel" TextColor="#737783" />
+                    <Label x:Name="bookcaseLabel" TextColor="#737783" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="1" Stroke="{AppThemeBinding Light=#E9EAF0, Dark=#34343C}" Padding="18"
+                    StrokeShape="RoundRectangle 18"
+                    Background="{AppThemeBinding Light=#FFFFFF, Dark=#232329}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Progresso de leitura" FontSize="19" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Border Grid.Column="0" Stroke="{AppThemeBinding Light=#E1E2EA, Dark=#484850}"
+                                StrokeThickness="1" Padding="10,0" StrokeShape="RoundRectangle 10">
+                            <Entry x:Name="pagesReadEntry" Placeholder="Página atual" Keyboard="Numeric" />
+                        </Border>
+                        <Button Grid.Column="1" Text="Atualizar" CornerRadius="12" Clicked="OnUpdateProgressClicked" />
+                    </Grid>
+                    <ProgressBar x:Name="progressBar" Progress="0" HeightRequest="8" />
+                    <Label x:Name="progressLabel" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="1" Stroke="{AppThemeBinding Light=#E9EAF0, Dark=#34343C}" Padding="18"
+                    StrokeShape="RoundRectangle 18"
+                    Background="{AppThemeBinding Light=#FFFFFF, Dark=#232329}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Tempo de leitura" FontSize="19" FontAttributes="Bold" />
+                    <Label x:Name="timeLabel" FontSize="32" FontAttributes="Bold" TextColor="#512BD4" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button x:Name="startButton" Text="Iniciar leitura" CornerRadius="12" Clicked="OnStartReadingClicked" />
+                        <Button x:Name="stopButton" Grid.Column="1" Text="Parar" CornerRadius="12"
+                                BackgroundColor="#DFD8F7" TextColor="#2B0B98"
+                                Clicked="OnStopReadingClicked" IsEnabled="False" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

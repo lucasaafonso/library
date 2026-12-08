@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Library Android",
+			"type": "shell",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"Library.csproj",
+				"-f",
+				"net11.0-android"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		}
+	]
+}
